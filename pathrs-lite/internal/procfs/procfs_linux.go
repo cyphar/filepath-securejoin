@@ -204,6 +204,7 @@ var getCachedProcRoot = gocompat.SyncOnceValue(func() *Handle {
 		return nil // just don't cache if we see an error
 	}
 	if !procRoot.isSubset {
+		_ = procRoot.Close()
 		return nil // we only cache verified subset=pid handles
 	}
 

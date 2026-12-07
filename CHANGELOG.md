@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased] ##
 
+### Fixed ###
+- When `pathrs-lite` could not create a private `subset=pid` procfs mount
+  (which requires privileges), the first `/proc` handle it opened in order
+  to cache it was discarded without being closed, leaking one file
+  descriptor for the life of the process. We now close it.
+
 ## [0.7.0] - 2025-06-17 ##
 
 > You talk of times of peace for all, and then prepare for war.

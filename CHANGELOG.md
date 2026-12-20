@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased] ##
 
+### Changed ###
+- On Linux, `SecureJoin` and `SecureJoinVFS` with a nil `VFS` now resolve paths
+  without symlinks or `..` components with a single `openat2(2)` instead of one
+  `lstat(2)` per component. The result is unchanged.
+
 ### Fixed ###
 - `SecureJoinVFS` no longer passes paths with a doubled separator to
   `VFS.Lstat`, which made it fail with `ENAMETOOLONG` one byte short of

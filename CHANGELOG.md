@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased] ##
 
+### Fixed ###
+- `SecureJoinVFS` no longer passes paths with a doubled separator to
+  `VFS.Lstat`, which made it fail with `ENAMETOOLONG` one byte short of
+  `PATH_MAX`.
+
 ## [0.7.0] - 2025-06-17 ##
 
 > You talk of times of peace for all, and then prepare for war.

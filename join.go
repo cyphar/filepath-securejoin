@@ -92,6 +92,9 @@ func SecureJoinVFS(root, unsafePath string, vfs VFS) (string, error) { //nolint:
 
 	// Use the os.* VFS implementation if none was specified.
 	if vfs == nil {
+		if joined, ok := fastJoin(root, unsafePath); ok {
+			return joined, nil
+		}
 		vfs = osVFS{}
 	}
 
@@ -124,7 +127,7 @@ func SecureJoinVFS(root, unsafePath string, vfs VFS) (string, error) { //nolint:
 			currentPath = ""
 			continue
 		}
-		fullPath := root + string(filepath.Separator) + nextPath
+		fullPath := root + nextPath
 
 		// Figure out whether the path is a symlink.
 		fi, err := vfs.Lstat(fullPath)
